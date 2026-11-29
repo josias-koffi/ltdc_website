@@ -198,15 +198,30 @@ export const SEASONS: Record<SeasonKey, SeasonDefinition> = {
     },
   },
 
-  // Placeholder : la mécanique est opérationnelle, seuls les visuels et la
-  // palette restent à renseigner quand la déclinaison de Noël sera livrée.
-  // Penser à ajouter le bloc :root[data-season="christmas"] dans globals.css.
+  // Déclinaison de Noël : logos, favicon et campagne HelloAsso. La palette de la
+  // charte est conservée (pas de bloc dédié dans globals.css).
   christmas: {
     key: "christmas",
     label: "Noël",
-    window: { start: [12, 1], end: [12, 31] },
+    window: { start: [11, 30], end: [12, 31] },
     colors: DEFAULT_COLORS,
-    logos: DEFAULT_LOGOS,
+    logos: {
+      full: "/icons/logo/christmas/logo-entier.png",
+      compact: "/icons/logo/christmas/logo-declinaison-1.png",
+      icon: "/icons/logo/christmas/logo-declinaison-2.png",
+      favicon: "/icons/logo/christmas/favicon-christmas.png",
+    },
+    assets: {
+      campaign: {
+        title: "Offrons la Magie de Noël 2026",
+        description:
+          "Avec le CCAS et le CICJ de la Ville de Garges-lès-Gonesse, offrons aux familles les plus " +
+          "fragilisées un Noël Solidaire : un repas de fête, des animations et des cadeaux. " +
+          "Chaque don compte.",
+        widgetUrl:
+          "https://www.helloasso.com/associations/association-les-travailleurs-du-c-ur/formulaires/3/widget",
+      },
+    },
   },
 };
 

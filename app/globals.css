@@ -24,7 +24,7 @@
     --ltdc-section-cool: #FFDCEA;
 }
 
-/* Noël : à renseigner avec la déclinaison, cf. config/seasons.ts */
+/* Noël garde la palette par défaut, cf. config/seasons.ts */
 
 body {
     background-color: var(--ltdc-bg);

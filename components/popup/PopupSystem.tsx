@@ -20,12 +20,16 @@ interface PopupItem {
   title: string;
   description: string;
   imageUrl?: string;
+  /** Proportions d'une affiche paysage (ex. "16 / 9"). Absent = cadre haut, pour les portraits. */
+  imageRatio?: string;
   videoUrl?: string;
   url: string;
   /** Libellé du bouton d'action. Défaut : "En savoir plus". */
   ctaLabel?: string;
   /** Restreint l'affichage à une saison (cf. config/seasons.ts). Absent = toujours éligible. */
   season?: SeasonKey;
+  /** Saisons pendant lesquelles la popup est retirée, au profit d'une opération du moment. */
+  hiddenSeasons?: SeasonKey[];
   /** Poids dans le tirage aléatoire. Défaut : 1. Un poids de 3 = trois fois plus fréquent. */
   weight?: number;
   /**
@@ -51,7 +55,9 @@ function extractTiktokId(url: string): string | null {
 /** Popups affichables pour la saison courante. */
 function getEligiblePopups(popups: PopupItem[], seasonKey: SeasonKey): PopupItem[] {
   return popups.filter(
-    (popup) => !isSeasonKey(popup.season) || popup.season === seasonKey,
+    (popup) =>
+      (!isSeasonKey(popup.season) || popup.season === seasonKey) &&
+      !popup.hiddenSeasons?.includes(seasonKey),
   );
 }
 
@@ -255,7 +261,9 @@ export default function PopupSystem() {
                 sx={{
                   position: "relative",
                   width: "100%",
-                  height: POSTER_MAX_HEIGHT,
+                  ...(activePopup.imageRatio
+                    ? { aspectRatio: activePopup.imageRatio }
+                    : { height: POSTER_MAX_HEIGHT }),
                   bgcolor: "#f5f5f5",
                   overflow: "hidden",
                 }}

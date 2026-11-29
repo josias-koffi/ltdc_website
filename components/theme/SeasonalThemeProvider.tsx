@@ -5,7 +5,6 @@ import React, {
   useCallback,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
 import { Alert, Snackbar } from "@mui/material";
@@ -62,7 +61,6 @@ const SeasonalThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [seasonKey, setSeasonKey] = useState<SeasonKey>("default");
   const [isOverridden, setIsOverridden] = useState<boolean>(false);
   const [toast, setToast] = useState<string | null>(null);
-  const defaultFaviconRef = useRef<string | null>(null);
 
   const season = useMemo(() => getSeason(seasonKey), [seasonKey]);
   const assets = useMemo(() => getSeasonAssets(seasonKey), [seasonKey]);
@@ -102,17 +100,35 @@ const SeasonalThemeProvider = ({ children }: { children: React.ReactNode }) => {
     document.documentElement.dataset.season = seasonKey;
   }, [seasonKey]);
 
-  // Le favicon est un fichier statique côté Next : on le permute à chaud.
+  // Le favicon est un fichier statique côté Next : on le permute à chaud. Next
+  // réécrit les balises du <head> à chaque navigation interne, d'où l'observateur
+  // qui réapplique celui de la saison.
   useEffect(() => {
-    const link = document.querySelector<HTMLLinkElement>("link[rel~='icon']");
-    if (!link) {
+    if (seasonKey === "default") {
       return;
     }
-    if (defaultFaviconRef.current === null) {
-      defaultFaviconRef.current = link.href;
-    }
-    link.href =
-      seasonKey === "default" ? defaultFaviconRef.current : season.logos.favicon;
+    const originals = new Map<HTMLLinkElement, string>();
+    const apply = () => {
+      document.querySelectorAll<HTMLLinkElement>("link[rel~='icon']").forEach((link) => {
+        const href = link.getAttribute("href") ?? "";
+        if (href === season.logos.favicon) {
+          return;
+        }
+        originals.set(link, href);
+        link.setAttribute("href", season.logos.favicon);
+      });
+    };
+    apply();
+    const observer = new MutationObserver(apply);
+    observer.observe(document.head, {
+      childList: true,
+      subtree: true,
+      attributeFilter: ["href"],
+    });
+    return () => {
+      observer.disconnect();
+      originals.forEach((href, link) => link.setAttribute("href", href));
+    };
   }, [seasonKey, season.logos.favicon]);
 
   useSeasonEasterEgg(setSeason);
