@@ -11,11 +11,35 @@
     "exclusive": true
   },
   {
+    "id": "noel-solidaire",
+    "title": "Offrons la Magie de Noël 2026",
+    "description": "🎄 Avec le CCAS et le CICJ de la Ville de Garges-lès-Gonesse, offrons aux familles les plus fragilisées un repas de Noël, des animations festives et des cadeaux. Chaque don compte. 💜🧡",
+    "imageUrl": "/images/christmas/offrons-la-magie-de-noel.jpg",
+    "imageRatio": "16 / 9",
+    "url": "https://www.helloasso.com/associations/association-les-travailleurs-du-c-ur/formulaires/3",
+    "ctaLabel": "Faire un don",
+    "season": "christmas",
+    "weight": 3,
+    "exclusive": true
+  },
+  {
+    "id": "operation-jouet",
+    "title": "Opération 1 jouet = 1 sourire",
+    "description": "🎁 Un jouet donné, un sourire partagé. Offrons la magie de Noël aux enfants des familles les plus fragiles : jouets neufs ou en bon état, livres, jeux éducatifs et peluches. Pour participer, écrivez-nous à infos.service@asso-ltdc.org.",
+    "imageUrl": "/images/christmas/operation-1-jouet-1-sourire.jpg",
+    "url": "mailto:infos.service@asso-ltdc.org?subject=Op%C3%A9ration%201%20jouet%20%3D%201%20sourire%20%3A%20je%20souhaite%20participer&body=Bonjour%2C%0D%0A%0D%0AJe%20souhaite%20participer%20%C3%A0%20l%27op%C3%A9ration%20%C2%AB%201%20jouet%20%3D%201%20sourire%20%C2%BB.%0D%0A%0D%0ACe%20que%20je%20propose%20de%20donner%20%28jouets%20neufs%20ou%20en%20bon%20%C3%A9tat%2C%20livres%2C%20jeux%20%C3%A9ducatifs%2C%20peluches%29%20%3A%0D%0A-%20%0D%0A%0D%0ANom%20et%20pr%C3%A9nom%20%3A%20%0D%0AT%C3%A9l%C3%A9phone%20%3A%20%0D%0AVille%20%3A%20%0D%0ADisponibilit%C3%A9s%20pour%20remettre%20le%20don%20%3A%20%0D%0A%0D%0AMerci%2C",
+    "ctaLabel": "Je participe",
+    "season": "christmas",
+    "weight": 3,
+    "exclusive": true
+  },
+  {
     "id": "recrutement",
     "title": "Rejoins l'association !",
     "description": "Nous recherchons des membres passionnés pour rejoindre notre aventure. Découvrez toutes nos offres de bénévolat et participez à la vie de l'association.",
     "imageUrl": "/images/recrutement_image_2.png",
-    "url": "/offers"
+    "url": "/offers",
+    "hiddenSeasons": ["christmas"]
   },
   {
     "id": "emission-octobre",
