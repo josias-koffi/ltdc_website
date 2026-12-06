@@ -6,12 +6,6 @@ export type FormInterface =
   | VolunteerShipFormInterface
   | ContactInfoInterface;
 
-export enum EmailTemplateIdEnum {
-  Automatic_response = 1,
-  Reponse_automatique_maraude = 2,
-  Reponse_Formulaire_Beneficiaire = 3,
-}
-
 export enum EmailSubjectEnum {
   Demande_de_beneficiaire = "Demande de bénéficiaire",
   Demande_de_partenariat = "Demande de partenariat",
@@ -25,13 +19,7 @@ export interface MailDataInterface {
   sender: { name: string; email: string };
   to: { name: string; email: string }[];
   subject: EmailSubjectEnum;
-  templateId?: EmailTemplateIdEnum;
-  params?:
-    | BeneficiaryShipFormInterface
-    | SponsorShipFormInterface
-    | VolunteerShipFormInterface
-    | ContactInfoInterface;
-  htmlContent?: string;
+  htmlContent: string;
 }
 
 export interface FetchProps {
