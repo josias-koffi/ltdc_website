@@ -13,6 +13,7 @@ const escapeHtml = (value: unknown): string =>
 
 interface AutoReplyContent {
   title: string;
+  label: string;
   intro: string;
   next: string;
 }
@@ -22,6 +23,7 @@ const getContent = (subject: EmailSubjectEnum): AutoReplyContent => {
     case EmailSubjectEnum.Demande_de_pour_la_maraude:
       return {
         title: "Merci pour votre envie de rejoindre nos maraudes",
+        label: "Votre demande de bénévolat pour la maraude",
         intro:
           "Nous avons bien reçu votre demande de bénévolat pour la maraude. Votre engagement auprès des personnes en difficulté compte énormément pour nous.",
         next: "Un membre de l'équipe vous contactera prochainement pour échanger avec vous sur vos disponibilités et les prochaines sorties.",
@@ -29,6 +31,7 @@ const getContent = (subject: EmailSubjectEnum): AutoReplyContent => {
     case EmailSubjectEnum.Demande_de_volontariat:
       return {
         title: "Merci pour votre candidature de bénévole",
+        label: "Votre candidature de bénévole",
         intro:
           "Nous avons bien reçu votre demande de volontariat. Merci de vouloir donner de votre temps à l'association.",
         next: "Un membre de l'équipe étudiera votre candidature et reviendra vers vous rapidement.",
@@ -36,6 +39,7 @@ const getContent = (subject: EmailSubjectEnum): AutoReplyContent => {
     case EmailSubjectEnum.Demande_de_partenariat:
       return {
         title: "Merci pour votre proposition de partenariat",
+        label: "Votre proposition de partenariat",
         intro:
           "Nous avons bien reçu votre demande de partenariat. Nous vous remercions de l'intérêt que vous portez à notre association.",
         next: "Notre équipe étudiera votre proposition et vous répondra dans les meilleurs délais.",
@@ -43,6 +47,7 @@ const getContent = (subject: EmailSubjectEnum): AutoReplyContent => {
     default:
       return {
         title: "Nous avons bien reçu votre message",
+        label: "Votre prise de contact",
         intro:
           "Merci d'avoir pris contact avec l'association Les travailleurs du cœur (LTDC). Votre message nous est bien parvenu.",
         next: "Nous vous répondrons dans les meilleurs délais.",
@@ -58,7 +63,7 @@ export function generateAutoReplyHtml(
   form: FormInterface,
   subject: EmailSubjectEnum,
 ): string {
-  const { title, intro, next } = getContent(subject);
+  const { title, label, intro, next } = getContent(subject);
   const firstName = "firstName" in form ? form.firstName : "";
   const displayName = escapeHtml(firstName || form.name);
 
@@ -86,7 +91,7 @@ export function generateAutoReplyHtml(
                 <p>${escapeHtml(intro)}</p>
                 <p>${escapeHtml(next)}</p>
                 <p style="border-left: 4px solid #ff7f00; padding-left: 12px; color: #555;">
-                  Objet de votre demande : <strong>${escapeHtml(subject)}</strong>
+                  Objet : <strong>${escapeHtml(label)}</strong>
                 </p>
                 <p>Ceci est un message automatique, merci de ne pas y répondre directement.</p>
                 <p style="margin-bottom: 0;">À très bientôt,<br /><strong>L'équipe de l'association LTDC</strong></p>
