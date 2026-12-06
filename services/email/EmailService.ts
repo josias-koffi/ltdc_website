@@ -4,7 +4,6 @@ import {
   BeneficiaryShipFormInterface,
   ContactInfoInterface,
   EmailSubjectEnum,
-  EmailTemplateIdEnum,
   FormInterface,
   MailDataInterface,
   SponsorShipFormInterface,
@@ -15,6 +14,7 @@ import { generateHtmlFromJsonForBeneficiary } from "@/libs/emailtemplate/Benefic
 import { generateHtmlFromJsonForSponsor } from "@/libs/emailtemplate/SponsorEmailTemplate";
 import { generateHtmlFromJsonForVolunteer } from "@/libs/emailtemplate/VolunteerEmailTemplate";
 import { generateHtmlFromJsonForContact } from "@/libs/emailtemplate/ContactEmailTemplate";
+import { generateAutoReplyHtml } from "@/libs/emailtemplate/AutoReplyEmailTemplate";
 
 const URL = process.env.BREVO_API_URL;
 const BREVO_API_KEY = process.env.BREVO_API_KEY;
@@ -112,18 +112,11 @@ const responseMailToUser = async (
     throw new Error("Missing environment key");
   }
 
-  let templateId = EmailTemplateIdEnum.Automatic_response;
-
-  if (subject === EmailSubjectEnum.Demande_de_pour_la_maraude) {
-    templateId = EmailTemplateIdEnum.Reponse_automatique_maraude;
-  }
-
   const mailData: MailDataInterface = {
     sender: { name: "Association LTDC", email: DESTINATION },
     to: [{ name: contactInfo.name, email: contactInfo.email }],
     subject,
-    templateId,
-    params: contactInfo,
+    htmlContent: generateAutoReplyHtml(contactInfo, subject),
   };
 
   await sendEmail(mailData);
